@@ -4,7 +4,7 @@
   "path": "/api/internal/v1/supply/prematch",
   "relation": "supply-demand",
   "schemas": {
-    "prematch-request.schema.json": "6e77439632d126db61208d7ce050cc335eedd7ec912fb3bd2e7e66916d36c647",
+    "prematch-request.schema.json": "f2b951f1569ee3c604c8498b6052539f64b9644501df2637d4814fa97be71c8f",
     "prematch-response.schema.json": "766ebf8ca54708b07c282239f96812a7a613bfd7774dcd441047caf7c8b9c1ca"
   }
 }
