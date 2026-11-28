@@ -2,5 +2,5 @@
   "provider": "knowbase-app",
   "contract": "user-data/v2",
   "schema": "contracts/user-data/v2/user-data.schema.json",
-  "sha256": "279b76e923b257a5934cc698fa6752613a97ccd8477382b8c1fc983879798b73"
+  "sha256": "efd80a8913a36670168f4cea3c3e46592bfc5d30588a1eb3957fe62bfa0eeec0"
 }
