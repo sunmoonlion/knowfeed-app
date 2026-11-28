@@ -36,6 +36,75 @@
       "title": "ConditionsV1",
       "type": "object"
     },
+    "FactKeyIn": {
+      "additionalProperties": false,
+      "description": "要哪些数的一条（knowbase 的 FactKey，SDD 0051）：只说要什么，渠道与取法由 knowfeed 定。",
+      "properties": {
+        "kind": {
+          "const": "facts",
+          "title": "Kind",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "period_end": {
+          "format": "date",
+          "title": "Period End",
+          "type": "string"
+        },
+        "codes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Codes",
+          "type": "array"
+        },
+        "consolidation": {
+          "default": "consolidated",
+          "enum": [
+            "consolidated",
+            "parent"
+          ],
+          "title": "Consolidation",
+          "type": "string"
+        },
+        "duration": {
+          "default": "year",
+          "enum": [
+            "year",
+            "half",
+            "quarter",
+            "ytd",
+            "instant"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "disclosure": {
+          "default": "first",
+          "enum": [
+            "first",
+            "latest"
+          ],
+          "title": "Disclosure",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "subject",
+        "period_end",
+        "codes"
+      ],
+      "title": "FactKeyIn",
+      "type": "object"
+    },
     "PrematchItemV1": {
       "additionalProperties": false,
       "description": "问的一项：一条描述，或一个网址（给网址的需求）。两样给且只给一样。",
@@ -53,10 +122,14 @@
               "$ref": "#/$defs/PrematchKeyV1"
             },
             {
+              "$ref": "#/$defs/FactKeyIn"
+            },
+            {
               "type": "null"
             }
           ],
-          "default": null
+          "default": null,
+          "title": "Key"
         },
         "url": {
           "anyOf": [
