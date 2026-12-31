@@ -14,8 +14,10 @@ not a valid contract upgrade.
 | 文件 | 真源 | 说明 |
 | --- | --- | --- |
 | `knowbase-vocabulary-lock.json` | `knowbase-app/contracts/data-request/v1/vocabulary.json` | 需求、渠道、订阅用的词表副本（`app/domain/supply/vocabulary.py`）：细类与大类、定期报告、事项、版本形态，主体编号的几种写法（`subject_kinds`：证券代码、`org:` 机构编号）与机构编号能采哪些细类（`collectable.org`，政策法规、统计数据）；并列检出 knowbase-app 时 `tests/test_knowbase_vocabulary_lock.py` 核锁与真源一致、副本与真源一致 |
-| `knowbase-reading-orders-lock.json` | `knowbase-app/contracts/reading-orders/v1/orders.json` | 上传、公开披露和采集资料都按所有者、资料、版本、读法、规则和操作号领取一次。公开与采集另核交接号，需求撤回时按原单撤回。丢回包只查原尝试，旧整版作业保留待核。由 KnowBase 的 `scripts/export_original_evidence.py` 生成契约、消费模型及锁。 |
-| `knowbase-user-data-lock.json` | `knowbase-app/contracts/user-data/v2/user-data.schema.json` | 表格按 SourceRowsIn 交原样行和抽取诊断，保留折行位置、原单位依据和币种。映射与换算由 KnowBase 执行。公开引用请求和非公开逐读法回执按提供方契约验证。公开引用只发 subject/ref，结构化 basis 留在需求记录及 collected 受益人契约中。采集回执必须带 readings 和 renditions，逐人逐版核对就绪项，只办理仍需的读法。 |
+| `knowbase-reading-orders-lock.json` | `knowbase-app/contracts/reading-orders/v1/orders.json` | 上传、公开披露和采集资料都按所有者、资料、版本、读法、规则和操作号领取一次。公开与采集先按交接号、受益人、需求项、版本和摘要查各项读法及所需事实，只有明确缺失且规则相符的读法才可申请。需求撤回时按原单撤回。丢回包只查原尝试，旧整版作业保留待核。由 KnowBase 的 `scripts/export_original_evidence.py` 生成契约、消费模型及锁。 |
+| `knowbase-user-data-lock.json` | `knowbase-app/contracts/user-data/v2/user-data.schema.json` | 表格按 SourceRowsIn 交原样行和抽取诊断，保留折行位置、原单位依据和币种。映射与换算由 KnowBase 执行。公开引用只发 subject/ref，结构化 basis 留在需求记录及 collected 受益人契约中。公开与采集回执只确认收到的原件版本和摘要，采集回执另核受益人与需求项。公开引用回包逐次核记入数量。 |
+
+供给作业和定时查回共用 KnowBase 的 `GET /api/internal/v2/user-data/processing/handoffs/{handoff}`。请求和返回见 [资料库契约](../../knowbase-app/contracts/README.md)。定时查回只更新原项，不能补购、派发或重发加工。应用与本人查询需求时读取 `receipt.materials[]` 下的资料、版本和分读法状态。单件也用同一清单。作业的内部操作号和摘要留在履行记录。网页按服务端的 `awaiting` 和 `retryable` 显示办理入口。
 
 ## 提供方的契约（knowfeed 是真源）
 

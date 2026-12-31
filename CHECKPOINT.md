@@ -26,7 +26,7 @@
 
 ## 第二轨独立开发：feat/reading-receipts（未发布）
 
-在上述发布候选之后独立开发，fix/supply-delivery 分支未移动。后端 8f4ee39a297ccd47d2cecb74a968d0291380cc57 按实际就绪读法补加工、逐受益人领授权、校验回执归属，保留部分成功并隔离写入时撤权。搭配 knowbase-app 09ab4ce4a398f7b3fa7963d471665bfacb4e7ff2（后端 a69436bc440624e87f81974f1ced05f6302505cd）兼容新增的 readings/renditions；consumer lock 已更新，既有 provider schema 定义不变。
+在上述发布候选之后独立开发，fix/supply-delivery 分支未移动。后端 8f4ee39a297ccd47d2cecb74a968d0291380cc57 与 KnowBase 09ab4ce4a398f7b3fa7963d471665bfacb4e7ff2 的原件回包已退役。D09b 的原件交付与读法核对分别见 contracts/README.md。
 
 完整回归 1043 passed / 13 skipped；最终逐读法累积及中途撤权补充后，所有受影响四个测试文件 47 passed；ruff/pyright 通过。证据 /tmp/luna-readings-feed-full-final.txt、/tmp/luna-readings-feed-revocation.txt。具体验证先后与剩余并发/版本恢复边界见后端 CHECKPOINT，不宣称整个非公开链验收完成。
 
