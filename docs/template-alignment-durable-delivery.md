@@ -100,7 +100,7 @@ router”的休眠声明随能力激活改为正向检查，与指南同步；�
 | 配置 | CLAUDE 身份/领域说明、bootstrap 包名/title、core/config、env.example、认证/配对测试中的 App/scope/cookie、前端 env/server-schema | 身份映射和领域配置；测试夹具的固定虚拟 audience 仍一致保留，不误当生产身份 |
 | 配置 | db-access-bootstrap config、search/storage access.json、资源说明、各组件 mybuild 名称/路径 | 独立库、角色、桶、索引、App origin；不复制线上凭据或上线候选 |
 | 配置 | CELERY、SPIDER_MVP、可靠投递和构建 README | 更新排队语义、迁移回滚、实际路径和开发标签；保留领域接入文档 |
-| 暂时兼容 | 旧 delivery_outbox 服务名、drain CLI、crawl/distribution/search 任务与 worker 注册 | 委托公共层或显式拒绝旧执行；无第二套投递真源；观察窗及旧调用方清点结束后移除，不能先删回滚资产 |
+| 领域扩展 | 采集、本地索引和供给通知共用投递层，历史分发记录的保护见[可靠投递说明](../knowfeed-backend/docs/durable-delivery-luna.md)。 |
 | 暂时兼容 | UUIDMixin 的 Python uuid4 默认；pyproject 中已有 E501/B008/UP046 例外 | 保留 Info 对象构造语义和既有领域 lint 基线，不更改公共投递文件；本轮未宣称完成全仓风格重构 |
 | 暂时兼容 | Redis 驱动额外 ACL SAVE；前端 TPL_SSR_* 变量名 | 保留环境持久化约定及模板脚本接口。已删除无消费者的 ADMIN_FRONTEND/WEB_FRONTEND/KNOWFEED_SSR 影子配置；不是两套生效配置 |
 | 暂时兼容 | Admin lib/info/api.ts 与 lib/knowfeed-api.ts；Web 空 Dashboard 翻译节点 | 既有 UI 存量，当前面板使用 lib/knowfeed-api.ts；本轮不以公共能力同步为由清空领域 UI，未声称已经清除所有历史未用 API |
