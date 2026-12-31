@@ -169,6 +169,33 @@
       "additionalProperties": false,
       "description": "一条描述（SDD 0049），同需求单的描述键。",
       "properties": {
+        "industry": {
+          "anyOf": [
+            {
+              "pattern": "^ind_[a-z0-9]{4,12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Industry"
+        },
+        "classification_revision": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Classification Revision"
+        },
         "subject": {
           "anyOf": [
             {
@@ -232,19 +259,6 @@
           "maxItems": 12,
           "title": "Topics",
           "type": "array"
-        },
-        "industry": {
-          "anyOf": [
-            {
-              "maxLength": 16,
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Industry"
         },
         "source_query": {
           "anyOf": [
