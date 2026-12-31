@@ -3,5 +3,5 @@
   "contract": "user-data",
   "major_version": 2,
   "schema": "contracts/user-data/v2/user-data.schema.json",
-  "sha256": "ae7e7b519606177a93f1edf03e86da7d2272e65b3dd67a887b8b2b7052ee7e8a"
+  "sha256": "20a0ca74b3952cbb6419bf4f0e7b4898866e60d103220c903bcb692aac13130e"
 }
