@@ -3,5 +3,5 @@
   "contract": "data-request",
   "major_version": 1,
   "schema": "contracts/data-request/v1/vocabulary.json",
-  "sha256": "a72cbf3862e46b439bd5cc1de1e8a0f7902e19d9c3ed56f418bde78d9afb20e3"
+  "sha256": "04354cf801eda472dabf71399c0e19a1bbc9b721f6161ee506e45841c02abe07"
 }
