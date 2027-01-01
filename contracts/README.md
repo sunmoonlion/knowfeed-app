@@ -9,6 +9,8 @@
 | `knowbase-reading-orders-lock.json` | `knowbase-app/contracts/reading-orders/v1/orders.json` | 上传、公开披露和采集资料都按所有者、资料、版本、读法、规则和操作号领取一次。公开与采集先按交接号、受益人、需求项、版本和摘要查各项读法及所需事实，只有明确缺失且规则相符的读法才可申请。需求撤回时按原单撤回。丢回包只查原尝试，旧整版作业保留待核。由 KnowBase 的 `scripts/export_original_evidence.py` 生成契约、消费模型及锁。 |
 | `knowbase-user-data-lock.json` | `knowbase-app/contracts/user-data/v2/user-data.schema.json` | 表格按 SourceRowsIn 交原样行和抽取诊断，保留折行位置、原单位依据和币种。映射与换算由 KnowBase 执行。公开引用只发 subject/ref，结构化 basis 留在需求记录及 collected 受益人契约中。公开与采集回执只确认收到的原件版本和摘要，采集回执另核受益人与需求项。公开引用回包逐次核记入数量。 |
 
+供给副本核对由独立定时任务通过同一份 `knowbase-reading-orders-lock.json` 调用 KnowBase 的 `/api/internal/v2/user-data/supply-checks`。按原处置、修订、操作号、交接号、受益人、来源版和摘要查已核交接。对应副本按本域期限独立留存或核实已清除，回执在首次交回前落库，失联只按操作号查。此入口不发起抓取、加工、提前删除或计费。详见[资料库契约](../../knowbase-app/contracts/README.md)。
+
 供给作业和定时查回共用 KnowBase 的 `GET /api/internal/v2/user-data/processing/handoffs/{handoff}`。请求和返回见 [资料库契约](../../knowbase-app/contracts/README.md)。定时查回只更新原项，不能补购、派发或重发加工。应用与本人查询需求时读取 `receipt.materials[]` 下的资料、版本和分读法状态。单件也用同一清单。作业的内部操作号和摘要留在履行记录。网页按服务端的 `awaiting` 和 `retryable` 显示办理入口。
 
 ## 提供方的契约（knowfeed 是真源）

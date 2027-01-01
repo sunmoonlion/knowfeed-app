@@ -1,6 +1,6 @@
 {
   "contract": "knowbase/reading-orders/v1",
-  "model_sha256": "4869fad7845e0ef67ba36ff4b087e7213e7b3df8527f5b535bf92c7905349c00",
-  "schema_sha256": "37520e5fe2233f0fcaec41ed754d576111c1186cff2f3ac88d0a19b8fce959f9",
+  "model_sha256": "18eb7ec768d5f7cd76d63a2fb0c40e722d36809623e1de553b943ac05d2d0c36",
+  "schema_sha256": "a7a939071cc4828cb21a135fde39bca3427e6d4441db3363c430d732d8051dff",
   "scope": "knowbase:user-data-supply"
 }
