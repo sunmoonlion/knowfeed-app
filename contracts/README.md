@@ -5,6 +5,7 @@
 | 文件 | 真源 | 说明 |
 | --- | --- | --- |
 | `knowbase-vocabulary-lock.json` | `knowbase-app/contracts/data-request/v1/vocabulary.json` | 需求、渠道、订阅用的词表副本（`app/domain/supply/vocabulary.py`）：细类与大类、定期报告、事项、版本形态，主体编号的几种写法（`subject_kinds`：证券代码、`org:` 机构编号）与机构编号能采哪些细类（`collectable.org`，政策法规、统计数据）；并列检出 knowbase-app 时 `tests/test_knowbase_vocabulary_lock.py` 核锁与真源一致、副本与真源一致 |
+| `knowbase-original-evidence-lock.json` | `knowbase-app/contracts/original-evidence/v1/origin.json` | 公开披露和采集来件同用 `X-SunMoon-Origin` 交接。保留原始发布标识、修订、类型位置和更正或另行发布的依据。按 KnowBase 已发布规则判定。缺证留待核，失联只按原号查。KnowBase 从维护源同步生成头部模型和锁。 |
 | `knowbase-reading-orders-lock.json` | `knowbase-app/contracts/reading-orders/v1/orders.json` | 上传、公开披露和采集资料都按所有者、资料、版本、读法、规则和操作号领取一次。公开与采集先按交接号、受益人、需求项、版本和摘要查各项读法及所需事实，只有明确缺失且规则相符的读法才可申请。需求撤回时按原单撤回。丢回包只查原尝试，旧整版作业保留待核。由 KnowBase 的 `scripts/export_original_evidence.py` 生成契约、消费模型及锁。 |
 | `knowbase-user-data-lock.json` | `knowbase-app/contracts/user-data/v2/user-data.schema.json` | 表格按 SourceRowsIn 交原样行和抽取诊断，保留折行位置、原单位依据和币种。映射与换算由 KnowBase 执行。公开引用只发 subject/ref，结构化 basis 留在需求记录及 collected 受益人契约中。公开与采集回执只确认收到的原件版本和摘要，采集回执另核受益人与需求项。公开引用回包逐次核记入数量。 |
 

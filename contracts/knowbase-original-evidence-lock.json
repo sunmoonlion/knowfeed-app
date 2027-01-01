@@ -1,7 +1,7 @@
 {
   "contract": "knowbase/original-evidence/v1",
   "header": "X-SunMoon-Origin",
-  "model_sha256": "6b698338c30fd880b7c72013b577edd28376ce9d54a8f04a7ee44ff3b09bb61d",
-  "schema_sha256": "95b421f5a9a286f9abe186473180abc679bee2cf75134a9f1e86e106299adfa6",
+  "model_sha256": "9d52a9b85cb7f9d83c49db3ae50605c42b80629c1c9606ef5f3659dda795112f",
+  "schema_sha256": "9edd3504712f2585dad72c67a6ff9cea69f9e9af5defbee4a70c3568dc6c6b41",
   "scope": "knowbase:user-data-supply"
 }
